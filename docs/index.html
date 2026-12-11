@@ -3,95 +3,142 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CarInspectionDamage | Automated Vehicle Damage Detection</title>
+  <title>CarInspectionDamage: Automated Vehicle Damage Detection Pipeline</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Castoro&family=Google+Sans:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg: #0d1117; --card: #161b22; --border: #30363d; --text: #e6edf3; --muted: #8b949e; --accent: #58a6ff; --green: #7ee787; }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
-    .container { max-width: 960px; margin: 0 auto; padding: 48px 20px; }
-    header { text-align: center; padding-bottom: 32px; border-bottom: 1px solid var(--border); }
-    .tag { display: inline-block; padding: 4px 12px; border-radius: 999px; background: rgba(126,231,135,0.12); color: var(--green); font-size: 0.85rem; font-weight: 600; margin-bottom: 14px; }
-    h1 { font-size: 2.3rem; margin: 0 0 12px; }
-    .subtitle { color: var(--muted); max-width: 720px; margin: 0 auto 24px; font-size: 1.05rem; }
-    .btn-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    .btn { padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.95rem; border: 1px solid var(--border); color: var(--text); background: var(--card); }
-    .btn.primary { background: var(--accent); color: #0d1117; border-color: var(--accent); }
-    section { margin-top: 36px; }
-    h2 { font-size: 1.35rem; margin-bottom: 14px; border-left: 3px solid var(--accent); padding-left: 12px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-    .grid h3 { margin: 0 0 8px; font-size: 1.05rem; color: var(--accent); }
-    .grid p { margin: 0; color: var(--muted); font-size: 0.93rem; }
-    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: #010409; border-radius: 8px; }
-    pre { padding: 16px; overflow-x: auto; border: 1px solid var(--border); font-size: 0.88rem; }
-    footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 0.9rem; }
-    footer a { color: var(--accent); text-decoration: none; }
+    body { margin: 0; font-family: "Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #ffffff; color: #363636; line-height: 1.65; }
+    h1, h2, h3 { font-family: "Google Sans", "Noto Sans", sans-serif; color: #363636; }
+    a { color: #3273dc; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .hero { padding: 3.5rem 1.5rem 2rem; text-align: center; max-width: 960px; margin: 0 auto; }
+    .pub-title { font-size: 2.45rem; font-weight: 600; line-height: 1.18; margin: 0 0 1.2rem; letter-spacing: -0.02em; }
+    .authors { font-size: 1.2rem; margin-bottom: 0.45rem; }
+    .affiliations { font-size: 1rem; color: #4a4a4a; margin-bottom: 0.35rem; }
+    .venue { font-size: 0.95rem; color: #6b7280; font-weight: 500; margin-bottom: 1.4rem; }
+    .pill-row { display: flex; gap: 0.65rem; justify-content: center; flex-wrap: wrap; }
+    .pill-btn { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.55rem 1.15rem; border-radius: 9999px; background: #363636; color: #ffffff; font-size: 0.95rem; font-weight: 500; transition: background 0.15s ease; }
+    .pill-btn:hover { background: #1f2937; text-decoration: none; }
+    .pill-btn svg { width: 16px; height: 16px; fill: currentColor; }
+    .teaser { max-width: 860px; margin: 0 auto; padding: 0.5rem 1.5rem 2.75rem; text-align: center; }
+    .figure-box { background: #fafafa; border: 1px solid #e5e7eb; border-radius: 10px; padding: 1.5rem; margin-bottom: 1rem; }
+    .teaser-caption { font-size: 1rem; color: #4a4a4a; max-width: 780px; margin: 0 auto; }
+    .section { padding: 2.75rem 1.5rem; }
+    .section.alt { background: #f5f5f5; }
+    .container { max-width: 820px; margin: 0 auto; }
+    .section-title { font-size: 1.75rem; font-weight: 600; text-align: center; margin: 0 0 1.35rem; }
+    .abstract-text { font-size: 1.03rem; text-align: justify; color: #363636; margin: 0; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.1rem; }
+    .card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 1.25rem; }
+    .card h3 { font-size: 1.08rem; margin: 0 0 0.5rem; }
+    .card p { margin: 0; font-size: 0.94rem; color: #4a4a4a; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em; background: #f3f4f6; padding: 2px 5px; border-radius: 4px; color: #1f2937; }
+    pre { background: #f5f5f5; border: 1px solid #e5e7eb; border-radius: 8px; padding: 1.1rem 1.25rem; overflow-x: auto; font-size: 0.88rem; line-height: 1.55; color: #1f2937; margin: 0; }
+    pre code { background: none; padding: 0; }
+    footer { padding: 2rem 1.5rem; text-align: center; font-size: 0.9rem; color: #6b7280; border-top: 1px solid #e5e7eb; }
+    @media (max-width: 640px) { .pub-title { font-size: 1.85rem; } }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="tag">Computer Vision · YOLO Object Detection</div>
-      <h1>CarInspectionDamage</h1>
-      <p class="subtitle">Automated vehicle damage detection and inspection pipeline featuring image quality filtering, corner verification, YOLO-based defect detection, and REST API serving.</p>
-      <div class="btn-row">
-        <a class="btn primary" href="https://github.com/christopherohit/CarInspectionDamage">View Repository</a>
-        <a class="btn" href="https://github.com/christopherohit/CarInspectionDamage#readme">Documentation</a>
-        <a class="btn" href="https://github.com/christopherohit">Author Profile</a>
-      </div>
-    </header>
+  <header class="hero">
+    <h1 class="pub-title">CarInspectionDamage: Automated Vehicle Damage Detection &amp; Inspection Pipeline</h1>
+    <div class="authors">
+      <a href="https://github.com/christopherohit">Hendrichs</a><sup>1</sup>
+    </div>
+    <div class="affiliations"><sup>1</sup>AI &amp; Computer Vision Research · Saigon, Vietnam</div>
+    <div class="venue">Computer Vision · YOLO Object Detection · FastAPI / Docker</div>
+    <div class="pill-row">
+      <a class="pill-btn" href="https://github.com/christopherohit/CarInspectionDamage">
+        <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        Code
+      </a>
+      <a class="pill-btn" href="https://github.com/christopherohit/CarInspectionDamage#readme">
+        <svg viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8Z"/></svg>
+        Docs
+      </a>
+      <a class="pill-btn" href="https://www.linkedin.com/in/nhanht/">
+        <svg viewBox="0 0 16 16"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg>
+        LinkedIn
+      </a>
+    </div>
+  </header>
 
-    <section>
-      <h2>Inspection Pipeline</h2>
-      <div class="card">
-        <svg viewBox="0 0 860 150" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CarInspectionDamage Pipeline">
-          <rect x="10" y="35" width="180" height="76" rx="10" fill="#0d1117" stroke="#58a6ff" stroke-width="1.5"/>
-          <text x="100" y="68" fill="#e6edf3" font-size="14" font-weight="600" text-anchor="middle">Input &amp; Quality Check</text>
-          <text x="100" y="88" fill="#8b949e" font-size="11" text-anchor="middle">mainBlurDetect.py</text>
-          <path d="M190 73 L230 73" stroke="#58a6ff" stroke-width="2"/>
-          <rect x="233" y="35" width="185" height="76" rx="10" fill="#0d1117" stroke="#7ee787" stroke-width="1.5"/>
-          <text x="325" y="68" fill="#e6edf3" font-size="14" font-weight="600" text-anchor="middle">Corner &amp; Angle Check</text>
-          <text x="325" y="88" fill="#8b949e" font-size="11" text-anchor="middle">mainCodeCorner.py</text>
-          <path d="M418 73 L458 73" stroke="#58a6ff" stroke-width="2"/>
-          <rect x="461" y="35" width="185" height="76" rx="10" fill="#0d1117" stroke="#d2a8ff" stroke-width="1.5"/>
-          <text x="553" y="68" fill="#e6edf3" font-size="14" font-weight="600" text-anchor="middle">YOLO Damage Model</text>
-          <text x="553" y="88" fill="#8b949e" font-size="11" text-anchor="middle">trainCarObject.py</text>
-          <path d="M646 73 L686 73" stroke="#58a6ff" stroke-width="2"/>
-          <rect x="689" y="35" width="160" height="76" rx="10" fill="#0d1117" stroke="#ffa657" stroke-width="1.5"/>
-          <text x="769" y="68" fill="#e6edf3" font-size="14" font-weight="600" text-anchor="middle">API Serving</text>
-          <text x="769" y="88" fill="#8b949e" font-size="11" text-anchor="middle">run_api.py</text>
-        </svg>
-      </div>
-    </section>
+  <section class="teaser">
+    <div class="figure-box">
+      <svg viewBox="0 0 840 145" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CarInspectionDamage Pipeline">
+        <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#4b5563"/></marker></defs>
+        <rect x="12" y="34" width="176" height="76" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+        <text x="100" y="66" fill="#1e3a8a" font-size="13.5" font-weight="600" text-anchor="middle">Blur Quality Filter</text>
+        <text x="100" y="86" fill="#4b5563" font-size="11" text-anchor="middle">mainBlurDetect.py</text>
+        <line x1="188" y1="72" x2="222" y2="72" stroke="#4b5563" stroke-width="1.6" marker-end="url(#arr)"/>
+        <rect x="228" y="34" width="176" height="76" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+        <text x="316" y="66" fill="#065f46" font-size="13.5" font-weight="600" text-anchor="middle">Corner Validation</text>
+        <text x="316" y="86" fill="#4b5563" font-size="11" text-anchor="middle">mainCodeCorner.py</text>
+        <line x1="404" y1="72" x2="438" y2="72" stroke="#4b5563" stroke-width="1.6" marker-end="url(#arr)"/>
+        <rect x="444" y="34" width="180" height="76" rx="8" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5"/>
+        <text x="534" y="66" fill="#4c1d95" font-size="13.5" font-weight="600" text-anchor="middle">YOLO Damage Model</text>
+        <text x="534" y="86" fill="#4b5563" font-size="11" text-anchor="middle">trainCarObject.py</text>
+        <line x1="624" y1="72" x2="658" y2="72" stroke="#4b5563" stroke-width="1.6" marker-end="url(#arr)"/>
+        <rect x="664" y="34" width="164" height="76" rx="8" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
+        <text x="746" y="66" fill="#7c2d12" font-size="13.5" font-weight="600" text-anchor="middle">Inspection API</text>
+        <text x="746" y="86" fill="#4b5563" font-size="11" text-anchor="middle">run_api.py</text>
+      </svg>
+    </div>
+    <p class="teaser-caption"><strong>CarInspectionDamage</strong> automates vehicle exterior inspection by filtering blurry images, verifying camera corner angles, detecting surface damages with YOLO, and serving predictions through a containerized API.</p>
+  </section>
 
-    <section>
-      <h2>Key Modules</h2>
-      <div class="grid">
+  <section class="section alt">
+    <div class="container">
+      <h2 class="section-title">Overview</h2>
+      <p class="abstract-text">Manual vehicle damage assessment for insurance claims and fleet inspection is time-consuming and sensitive to inconsistent photo quality. <strong>CarInspectionDamage</strong> implements a multi-stage computer vision pipeline that rejects blurred captures, validates vehicle corner viewpoints, localizes exterior damage regions via YOLO object detection, and exposes production-ready inference endpoints via <code>run_api.py</code> and Docker Compose.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Pipeline Components</h2>
+      <div class="cards">
         <div class="card">
-          <h3>Image Quality Validation</h3>
-          <p>Filters blurry captures and validates vehicle viewpoints via <code>src/mainBlurDetect.py</code> and <code>src/mainCodeCorner.py</code>.</p>
+          <h3>Image Quality Gate</h3>
+          <p>Detects motion blur and validates standard vehicle inspection angles via <code>src/mainBlurDetect.py</code> and <code>src/mainCodeCorner.py</code>.</p>
         </div>
         <div class="card">
-          <h3>YOLO Defect Detection</h3>
-          <p>Trains and evaluates custom object detection models over car body damage categories in <code>src/trainCarObject.py</code>.</p>
+          <h3>Damage Detection</h3>
+          <p>Trains and evaluates custom YOLO detection models over car parts and damage classes in <code>src/trainCarObject.py</code>.</p>
         </div>
         <div class="card">
-          <h3>Inference API</h3>
-          <p>Serves automated vehicle inspection predictions through <code>run_api.py</code> for downstream integration.</p>
+          <h3>Containerized Serving</h3>
+          <p>Deploys inspection inference endpoints cleanly with <code>run_api.py</code>, <code>Dockerfile</code>, and <code>docker-compose.yml</code>.</p>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section>
-      <h2>Quick Start</h2>
+  <section class="section alt">
+    <div class="container">
+      <h2 class="section-title">Quick Start</h2>
       <pre><code>git clone https://github.com/christopherohit/CarInspectionDamage.git
 cd CarInspectionDamage
 python run_api.py</code></pre>
-    </section>
+    </div>
+  </section>
 
-    <footer>
-      Maintained by <a href="https://github.com/christopherohit">Hendrichs (@christopherohit)</a> · <a href="https://www.linkedin.com/in/nhanht/">LinkedIn</a>
-    </footer>
-  </div>
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">BibTeX</h2>
+      <pre><code>@misc{hendrichs2026carinspectiondamage,
+  title={CarInspectionDamage: Automated Vehicle Damage Detection and Inspection Pipeline},
+  author={Hendrichs},
+  year={2026},
+  howpublished={\url{https://github.com/christopherohit/CarInspectionDamage}}
+}</code></pre>
+    </div>
+  </section>
+
+  <footer>
+    Page design inspired by the <a href="https://nerfies.github.io/">Nerfies</a> academic project page template · Maintained by <a href="https://github.com/christopherohit">@christopherohit</a>.
+  </footer>
 </body>
 </html>
