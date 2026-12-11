@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CarInspectionDamage | Automated Vehicle Damage Detection</title>
+  <style>
+    :root { --bg: #0d1117; --card: #161b22; --border: #30363d; --text: #e6edf3; --muted: #8b949e; --accent: #58a6ff; --green: #7ee787; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    .container { max-width: 960px; margin: 0 auto; padding: 48px 20px; }
+    header { text-align: center; padding-bottom: 32px; border-bottom: 1px solid var(--border); }
+    .tag { display: inline-block; padding: 4px 12px; border-radius: 999px; background: rgba(126,231,135,0.12); color: var(--green); font-size: 0.85rem; font-weight: 600; margin-bottom: 14px; }
+    h1 { font-size: 2.3rem; margin: 0 0 12px; }
+    .subtitle { color: var(--muted); max-width: 720px; margin: 0 auto 24px; font-size: 1.05rem; }
+    .btn-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn { padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.95rem; border: 1px solid var(--border); color: var(--text); background: var(--card); }
+    .btn.primary { background: var(--accent); color: #0d1117; border-color: var(--accent); }
+    section { margin-top: 36px; }
+    h2 { font-size: 1.35rem; margin-bottom: 14px; border-left: 3px solid var(--accent); padding-left: 12px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .grid h3 { margin: 0 0 8px; font-size: 1.05rem; color: var(--accent); }
+    .grid p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: #010409; border-radius: 8px; }
+    pre { padding: 16px; overflow-x: auto; border: 1px solid var(--border); font-size: 0.88rem; }
+    footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 0.9rem; }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="tag">Computer Vision · YOLO Object Detection</div>
+      <h1>CarInspectionDamage</h1>
+      <p class="subtitle">Automated vehicle damage detection and inspection pipeline featuring image quality filtering, corner verification, YOLO-based defect detection, and REST API serving.</p>
+      <div class="btn-row">
+        <a class="btn primary" href="https://github.com/christopherohit/CarInspectionDamage">View Repository</a>
+        <a class="btn" href="https://github.com/christopherohit/CarInspectionDamage#readme">Documentation</a>
+        <a class="btn" href="https://github.com/christopherohit">Author Profile</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Inspection Pipeline</h2>
+      <div class="card">
+        <svg viewBox="0 0 860 150" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CarInspectionDamage Pipeline">
+          <rect x="10" y="35" width="180" height="76" rx="10" fill="#0d1117" stroke="#58a6ff" stroke-width="1.5"/>
+          <text x="100" y="68" fill="#e6edf3" font-size="14" font-weight="600" text-anchor="middle">Input &amp; Quality Check</text>
+          <text x="100" y="88" fill="#8b949e" font-size="11" text-anchor="middle">mainBlurDetect.py</text>
+          <path d="M190 73 L230 73" stroke="#58a6ff" stroke-width="2"/>
+          <rect x="233" y="35" width="185" height="76" rx="10" fill="#0d1117" stroke="#7ee787" stroke-width="1.5"/>
+          <text x="325" y="68" fill="#e6edf3" font-size="14" font-weight="600" text-anchor="middle">Corner &amp; Angle Check</text>
+          <text x="325" y="88" fill="#8b949e" font-size="11" text-anchor="middle">mainCodeCorner.py</text>
+          <path d="M418 73 L458 73" stroke="#58a6ff" stroke-width="2"/>
+          <rect x="461" y="35" width="185" height="76" rx="10" fill="#0d1117" stroke="#d2a8ff" stroke-width="1.5"/>
+          <text x="553" y="68" fill="#e6edf3" font-size="14" font-weight="600" text-anchor="middle">YOLO Damage Model</text>
+          <text x="553" y="88" fill="#8b949e" font-size="11" text-anchor="middle">trainCarObject.py</text>
+          <path d="M646 73 L686 73" stroke="#58a6ff" stroke-width="2"/>
+          <rect x="689" y="35" width="160" height="76" rx="10" fill="#0d1117" stroke="#ffa657" stroke-width="1.5"/>
+          <text x="769" y="68" fill="#e6edf3" font-size="14" font-weight="600" text-anchor="middle">API Serving</text>
+          <text x="769" y="88" fill="#8b949e" font-size="11" text-anchor="middle">run_api.py</text>
+        </svg>
+      </div>
+    </section>
+
+    <section>
+      <h2>Key Modules</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Image Quality Validation</h3>
+          <p>Filters blurry captures and validates vehicle viewpoints via <code>src/mainBlurDetect.py</code> and <code>src/mainCodeCorner.py</code>.</p>
+        </div>
+        <div class="card">
+          <h3>YOLO Defect Detection</h3>
+          <p>Trains and evaluates custom object detection models over car body damage categories in <code>src/trainCarObject.py</code>.</p>
+        </div>
+        <div class="card">
+          <h3>Inference API</h3>
+          <p>Serves automated vehicle inspection predictions through <code>run_api.py</code> for downstream integration.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Quick Start</h2>
+      <pre><code>git clone https://github.com/christopherohit/CarInspectionDamage.git
+cd CarInspectionDamage
+python run_api.py</code></pre>
+    </section>
+
+    <footer>
+      Maintained by <a href="https://github.com/christopherohit">Hendrichs (@christopherohit)</a> · <a href="https://www.linkedin.com/in/nhanht/">LinkedIn</a>
+    </footer>
+  </div>
+</body>
+</html>
