@@ -9,6 +9,38 @@
 
 An end-to-end computer vision pipeline for automated vehicle damage inspection, part detection, instance segmentation, and repair cost estimation. Built with YOLO (`RestructYolo/`) and Detectron2 (`RestructModelings/`), and exposed through a Flask-RESTful API (`run_api.py`), a CLI runner (`program.py`), and a real-time image/video visualizer (`DemoVideo.py`).
 
+![Vehicle Damage Detection](assets/teaser-car-damage.jpg)
+
+---
+
+## Awards & Publications
+
+- **Top 10 Products in AI Award 2022**: Automated car-damage estimation system achieving `97.69%` accuracy with automated damage-area localization and repair-cost estimation.
+- **Journal of Information and Telecommunication (Jun 2024)**: *"Powering AI-driven car damage identification based on the VeHIDE dataset"* · [DOI: 10.1080/24751839.2024.2367387](https://doi.org/10.1080/24751839.2024.2367387)
+- **IEEE KSE (Sep 2023)**: *"VehiDE Dataset: New dataset for Automatic vehicle damage detection in Car insurance"* (13,945 images, 32,000+ annotations across 8 damage categories) · [DOI: 10.1109/KSE59128.2023.10299490](https://doi.org/10.1109/KSE59128.2023.10299490)
+
+```bibtex
+@article{huynh2024powering,
+  title={Powering AI-driven car damage identification based on the VeHIDE dataset},
+  author={Huynh, Nhan and others},
+  journal={Journal of Information and Telecommunication},
+  year={2024},
+  month={jun},
+  publisher={Taylor & Francis},
+  doi={10.1080/24751839.2024.2367387}
+}
+
+@inproceedings{huynh2023vehide,
+  title={VehiDE Dataset: New dataset for Automatic vehicle damage detection in Car insurance},
+  author={Huynh, Nhan and others},
+  booktitle={2023 15th International Conference on Knowledge and Systems Engineering (KSE)},
+  year={2023},
+  month={sep},
+  organization={IEEE},
+  doi={10.1109/KSE59128.2023.10299490}
+}
+```
+
 ---
 
 ## Pipeline Architecture
@@ -35,9 +67,9 @@ CarInspectionDamage/
 │   ├── mainCodeCarPart.py      # Car part detection across 18 vehicle classes
 │   ├── mainCodeCorner.py       # Vehicle viewpoint / corner classification
 │   ├── mainCodeMakeModel.py    # Vehicle make & model classification
-│   ├── mainCodeSegmentationInstances.py  # Damage instance segmentation
+│   ├── mainCodeSegmentationInstances.py # Damage instance segmentation
 │   ├── mainSegmentationsV3.py  # V3 segmentation inference logic
-│   ├── mainCodePriceEstimated.py         # Automated damage repair cost estimation
+│   ├── mainCodePriceEstimated.py        # Automated damage repair cost estimation
 │   └── utilsV3/                # Model loading, request parsing & output formatting
 ├── RestructYolo/               # YOLO training, detection, validation & export pipeline
 ├── RestructModelings/          # Detectron2 modeling, configs, engine & visualization
